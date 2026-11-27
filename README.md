@@ -9,11 +9,13 @@ This project is an end-to-end Machine Learning web application that classifies m
 
 # 2. System Architecture
 
-![[architecture.svg|467]]
+![architecture](assets/architecture.svg)
+
+
 
 ## Project Folder Structure
 
-![[folder_structure.svg]]
+![folder structure](assets/folder_structure.svg)
 
 
 ---
