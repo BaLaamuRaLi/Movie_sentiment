@@ -1,0 +1,29 @@
+# Python virtual environment & bytecode
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Raw dataset (if downloaded manually)
+data/
+
+# MLflow local tracking artifacts (huge folder of run logs)
+mlruns/
+mlruns.db
+mlflow.db
+
+# Runtime app logs & local user review database
+logs/
+*.log
+reviews.db
+*.sqlite
+*.sqlite3
+
+# Environment variables & OS/IDE clutter
+.env
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
