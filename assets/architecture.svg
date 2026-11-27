@@ -1,0 +1,51 @@
+<svg class="dark " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 601" width="540" height="601" id="m4360d7__root" data-diagram-type="ascii">
+  <style data-mercat-style="universal">.mercat text{font-family:'Google Sans',Roboto,Arial,sans-serif;fill:var(--m-text);dominant-baseline:central}.mercat .m-node .m-shape{fill:var(--m-node-fill);stroke:var(--m-node-stroke);stroke-width:1.5px}.mercat .m-edge .m-path{fill:none;stroke:var(--m-line);stroke-width:1.5px}.mercat .t-heading{font-size:14px;font-weight:600}.mercat .t-label{font-size:13px;font-weight:500}</style>
+  <style data-mercat-style="theme-light">#m4360d7__root{--m-bg:#ffffff;--m-text:#1f1f1f;--m-line:#545454;--m-node-fill:#f8f9fa;--m-node-stroke:#747775}</style>
+  <style data-mercat-style="theme-dark">#m4360d7__root.dark{--m-bg:#1f1f1f;--m-text:#e3e3e3;--m-line:#bfbfbf;--m-node-fill:#2d2e30;--m-node-stroke:#8e918f}</style>
+  <style data-mercat-style="type">#m4360d7__root .outer-box{fill:var(--m-text);stroke:var(--m-node-stroke);stroke-width:1.75px;fill-opacity:0.06}#m4360d7__root .rect-pill{fill:var(--m-bg);stroke:var(--m-node-stroke);stroke-width:1.5px}#m4360d7__root .header-text{fill:var(--m-text);font-size:14px;font-weight:600;white-space:pre}#m4360d7__root .label-text{fill:var(--m-text);font-size:13px;font-weight:500;white-space:pre}#m4360d7__root .arrow-line,#m4360d7__root .bus-line{fill:none;stroke:var(--m-line);stroke-width:1.5px;stroke-linecap:round;stroke-linejoin:round}</style>
+  <style data-mercat-style="diagram">#m4360d7__root text{font-family:Google Sans Mono, Roboto Mono, monospace}</style>
+  <g class="mercat mercat-ascii">
+    <defs>
+      <marker id="m4360d7__mk-arrow" refX="9.45" refY="3.4" markerWidth="10.8" markerHeight="6.8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path d="M 0 0 L 10.8 3.4 L 0 6.8 Z" class="m-marker" fill="var(--m-line)" stroke="none"/>
+      </marker>
+    </defs>
+    <g class="m-node shape outer cluster" id="m4360d7__node__n0" data-role="step">
+      <rect x="15" y="80" width="510" height="176" class="m-shape outer-box"/>
+      <text x="265.75" y="124" class="m-label t-heading header-text" text-anchor="middle">1. TRAINING &amp; EXPERIMENT TRACKING (train.py + MLflow)</text>
+      <text x="265.75" y="146" class="m-label t-heading header-text" text-anchor="middle">TextCleaner ──▶ TF-IDF (1,2-grams) ──▶ LogisticReg</text>
+      <text x="265.75" y="168" class="m-label t-heading header-text" text-anchor="middle">├──▶ Logs params &amp; metrics to MLflow (mlruns/)</text>
+      <text x="265.75" y="190" class="m-label t-heading header-text" text-anchor="middle">└──▶ Exports single artifact:</text>
+      <text x="265.75" y="212" class="m-label t-heading header-text" text-anchor="middle">models/sentiment_pipeline.pkl</text>
+    </g>
+    <g class="m-node shape outer cluster" id="m4360d7__node__n1" data-role="step">
+      <rect x="15" y="300" width="510" height="88" class="m-shape outer-box"/>
+      <text x="265.75" y="333" class="m-label t-heading header-text" text-anchor="middle">2. AUTOMATED VALIDATION (tests/test_model.py + Pytest)</text>
+      <text x="265.75" y="355" class="m-label t-heading header-text" text-anchor="middle">Verifies empty strings, short reviews &amp; negations</text>
+    </g>
+    <g class="m-node shape outer cluster" id="m4360d7__node__n2" data-role="step">
+      <rect x="15" y="432" width="510" height="154" class="m-shape outer-box"/>
+      <text x="265.75" y="465" class="m-label t-heading header-text" text-anchor="middle">3. CONTAINERIZED WEB APP (Docker + Streamlit)</text>
+      <text x="265.75" y="487" class="m-label t-heading header-text" text-anchor="middle">• User enters multiline review</text>
+      <text x="265.75" y="509" class="m-label t-heading header-text" text-anchor="middle">• Unified pipeline predicts sentiment &amp; probability</text>
+      <text x="265.75" y="531" class="m-label t-heading header-text" text-anchor="middle">• Plotly renders probability split &amp; word drivers</text>
+      <text x="265.75" y="553" class="m-label t-heading header-text" text-anchor="middle">• SQLite (reviews.db) &amp; predictions.log store data</text>
+    </g>
+    <g class="m-node shape inner" id="m4360d7__node__n3" data-role="step">
+      <rect x="17" y="15" width="361.5" height="20" rx="3" ry="3" class="m-shape rect-pill"/>
+      <text x="197.75" y="25" class="m-label t-label label-text" text-anchor="middle">Hugging Face IMDb Dataset (50k Reviews)</text>
+    </g>
+    <g class="m-edge" id="m4360d7__edge__n0__pt__0" data-role="connector">
+      <line x1="112.75" y1="146" x2="112.75" y2="168" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="m4360d7__edge__n3__n0__0" data-role="connector">
+      <line x1="189.25" y1="35" x2="189.25" y2="78.65" class="m-path arrow-line" marker-end="url(#m4360d7__mk-arrow)"/>
+    </g>
+    <g class="m-edge" id="m4360d7__edge__n0__n1__0" data-role="connector">
+      <line x1="189.25" y1="256" x2="189.25" y2="298.65" class="m-path arrow-line" marker-end="url(#m4360d7__mk-arrow)"/>
+    </g>
+    <g class="m-edge" id="m4360d7__edge__n1__n2__0" data-role="connector">
+      <line x1="189.25" y1="388" x2="189.25" y2="430.65" class="m-path arrow-line" marker-end="url(#m4360d7__mk-arrow)"/>
+    </g>
+  </g>
+</svg>
